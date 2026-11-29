@@ -7,6 +7,12 @@
 `圣诞树-极光夜.exe`（约 52 MB）是一个**完全自包含**的单文件程序。
 网站的全部内容——页面、3D 场景、视频动画、MediaPipe 手势模型（含 wasm 与 tflite）——都已经编译进这个 exe 里。
 对方电脑**不需要装 Node、不需要联网、不需要任何其他文件**，双击就能用。
+### 效果展示
+<img width="2549" height="1313" alt="image" src="https://github.com/user-attachments/assets/d95af72a-e283-4cf0-b313-66ac239307c7" />
+<img width="2553" height="1322" alt="image" src="https://github.com/user-attachments/assets/742861f2-d8c2-42c5-b5e8-ca754c46a140" />
+
+<img width="2549" height="1313" alt="image" src="https://github.com/user-attachments/assets/5e038aed-9c50-4614-b67c-1d36a0d3f146" />
+
 
 ## 怎么用
 
@@ -44,33 +50,3 @@
 程序会依次尝试 47113 → 47114 → 47115 → 47116，都被占了就自动挑一个系统空闲端口。
 实际使用的端口写在 `%TEMP%\noel-tree-portable.port` 文件里，浏览器地址栏也能直接看到。
 
-## 想改内容重新打包
-
-1. 改代码后先构建前端：
-
-   ```
-   D:\Node\node.exe D:\Node\node_modules\npm\bin\npm-cli.js run build
-   ```
-
-2. 重新编译 exe（会自动把 `dist` 全部文件嵌进去、重新生成图标）：
-
-   ```
-   pwsh -NoProfile -ExecutionPolicy Bypass -File pack\build-exe.ps1 -SkipBuild
-   ```
-
-   去掉 `-SkipBuild` 就会连构建一起做。
-
-产物固定输出到 `发布\圣诞树-极光夜.exe`。
-源码在 `pack\Program.cs`（C# 5，用系统自带 `csc.exe` 编译，无需装 .NET SDK / Visual Studio）。
-
-## 传到 GitHub 的注意事项
-
-1. **`.gitignore` 已经补好**：`.npm-cache`（383 MB）、`.tmp_mediakit`（里面有 100.5 MB 的 ffmpeg，**超过 GitHub 单文件 100 MB 硬上限，传上去必被拒**）、`启动日志.txt`、`启动错误.txt` 都不会被提交。
-   提交前可以先自查一遍：`git add -n .` 看清单里有没有这些目录。
-
-2. **exe 不要进仓库，走 Release 附件**。仓库只放源码，exe 作为 Release 的附件上传——51.8 MB 远低于 2 GB 的附件上限，也避免仓库越滚越大。
-
-3. **Release 附件建议命名带版本**，例如 `圣诞树-极光夜-v1.0.exe`，对方下载时能区分。
-
-4. **对方下载后不需要源码**，只要这一个 exe。所以 README 里第一句话就该写：下载 Release 里的 exe，双击即可。
-吧！可自主添加照片可手势控制和鼠标控制
