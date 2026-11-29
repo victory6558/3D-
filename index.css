@@ -1,0 +1,88 @@
+/* 只扫描源码目录。
+   项目根下还有 .npm-cache / public/mediapipe / dist 等大目录，
+   如果让 Tailwind 自动全量扫描会把 dev server 卡到超时。 */
+@import "tailwindcss" source(none);
+
+@source "./index.tsx";
+@source "./App.tsx";
+@source "./types.ts";
+@source "./constants.ts";
+@source "./components/**/*.tsx";
+
+/* ---- 基础复位（原来是写在 index.html 的 <style> 里） ---- */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: #04070f;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #e8eef5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+}
+
+canvas {
+  touch-action: none;
+  display: block;
+}
+
+/* 手机上禁止长按选中/弹出菜单，避免影响手势与点击 */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ---- 角色与照片的微动效 ---- */
+
+/* 小人待机时的轻微呼吸浮动 */
+@keyframes charFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -1.2%; }
+}
+
+/* 开场小人的两段位移：从站位走到门口，再走进门里 */
+@keyframes walkToDoor {
+  0%   { left: 30%; }
+  100% { left: 48.6%; }
+}
+@keyframes walkInside {
+  0%   { left: 48.6%; }
+  100% { left: 51.6%; }
+}
+
+/* 走远一点的透视缩小 */
+@keyframes walkShrink {
+  0%   { transform: scale(0.97); }
+  100% { transform: scale(0.88); }
+}
+
+/* 小人从边沿跳下、落地时的压缩回弹 */
+@keyframes landSquash {
+  0%   { transform: scaleY(0.82) scaleX(1.1); }
+  45%  { transform: scaleY(1.05) scaleX(0.955); }
+  75%  { transform: scaleY(0.985) scaleX(1.012); }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+
+/* 看照片时举起手做讲解 */
+@keyframes presentRise {
+  0%   { transform: scaleX(-1) scale(0.94) translateY(2.2%); }
+  60%  { transform: scaleX(-1) scale(1.045) translateY(-0.6%); }
+  100% { transform: scaleX(-1) scale(1.02) translateY(0); }
+}
+
+/* 照片介绍框的入场 */
+@keyframes captionIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 看照片时把 HUD 收起来：连子元素的 pointer-events:auto 一起压掉 */
+.hide-hud,
+.hide-hud * {
+  pointer-events: none !important;
+}

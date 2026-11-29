@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 禁止浏览器自动翻译：Edge/Chrome 的翻译会直接改写 React 管理的文本节点，
+         一卸载就会抛 "Failed to execute 'removeChild' on 'Node'"，整页被卸载变黑 -->
+    <meta name="google" content="notranslate" />
+    <meta name="translator" content="notranslate" />
+    <title>圣诞树 · 极光夜</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 27,29 5,29' fill='%230b3d36'/%3E%3Cpolygon points='16,8 23,26 9,26' fill='%2324d0c8'/%3E%3Ccircle cx='16' cy='4' r='2.4' fill='%23ffd700'/%3E%3C/svg%3E" />
+    <!-- 样式走本地 Tailwind（vite 插件编译），不再依赖 cdn.tailwindcss.com：断网也能正常出界面 -->
+    <!-- MediaPipe Hands：本地文件，不依赖外网 CDN -->
+    <script src="%BASE_URL%mediapipe/camera_utils.js"></script>
+    <script src="%BASE_URL%mediapipe/drawing_utils.js"></script>
+    <script src="%BASE_URL%mediapipe/hands.js"></script>
+    <script>
+      /* 直接双击 index.html 时协议是 file://，浏览器拿不到 /index.tsx 与 /mediapipe/*.js，
+         结果就是一整页纯黑。这里先探测本地服务是否在跑：
+         在跑就自动跳过去，没跑就明确告诉用户双击「启动.vbs」，而不是对着黑屏猜。 */
+      (function () {
+        if (location.protocol !== 'file:') return;
+
+        function showHint(alive) {
+          var title = alive ? '正在进入圣诞树场景…' : '本地服务还没启动';
+          var body = alive
+            ? '检测到 http://localhost:3000 已经在跑，正在自动跳转。'
+            : '双击项目文件夹里的「启动.vbs」，等两三秒浏览器会自动打开正确地址。<br />' +
+              '（这个 index.html 不能直接双击运行，它要靠本地服务把代码编译成浏览器能跑的样子。）';
+          document.write(
+            '<div id="__file_hint" style="position:fixed;inset:0;z-index:2147483647;' +
+            'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;' +
+            'background:#05070c;color:#cfe8ff;text-align:center;padding:24px;' +
+            "font-family:system-ui,-apple-system,'Segoe UI',sans-serif\">" +
+            '<div style="font-size:12px;letter-spacing:4px;color:#c9a664">NOËL 2026</div>' +
+            '<div style="font-size:21px;font-weight:600">' + title + '</div>' +
+            '<div style="font-size:13px;line-height:1.95;color:#8fa8bd;max-width:560px">' + body + '</div>' +
+            '<a href="http://localhost:3000" style="margin-top:4px;padding:12px 32px;border-radius:999px;' +
+            'border:1px solid #e8c07a;background:rgba(232,192,122,.14);color:#ffe0a3;font-size:14px;' +
+            'text-decoration:none;letter-spacing:1px">' + (alive ? '进入场景' : '我已经启动了，点这里') + '</a>' +
+            '<div style="font-size:11px;color:#5c7488;letter-spacing:1px">http://localhost:3000</div>' +
+            '</div>'
+          );
+        }
+
+        function done(alive) {
+          if (alive) { location.replace('http://localhost:3000'); return; }
+          showHint(false);
+        }
+
+        /* 用图片探测服务是否在跑：img 跨源加载不受 CORS 限制，比 fetch 宽松。
+           探测目标用 public 里真实存在的文件，避免被 SPA 回退成 index.html 骗到。 */
+        var img = new Image();
+        var settled = false;
+        img.onload = function () { if (!settled) { settled = true; done(true); } };
+        img.onerror = function () {
+          if (settled) return;
+          settled = true;
+          /* 图片探测失败时再用 fetch 兜一次 */
+          fetch('http://localhost:3000/mediapipe/hands.js', { mode: 'no-cors', cache: 'no-store' })
+            .then(function () { done(true); })
+            .catch(function () { done(false); });
+        };
+        img.src = 'http://localhost:3000/assets/cutscene/intro-poster.jpg?t=' + Date.now();
+      })();
+    </script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,52 +1,20 @@
-[使用说明.md](https://github.com/user-attachments/files/35575032/default.md)
-# 3D-
-圣诞节送自己喜欢的人一个惊喜# 圣诞树 · 极光夜 —— 便携版使用说明
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+</div>
 
-## 这是什么
+# Run and deploy your AI Studio app
 
-`圣诞树-极光夜.exe`（约 52 MB）是一个**完全自包含**的单文件程序。
-网站的全部内容——页面、3D 场景、视频动画、MediaPipe 手势模型（含 wasm 与 tflite）——都已经编译进这个 exe 里。
-对方电脑**不需要装 Node、不需要联网、不需要任何其他文件**，双击就能用。
-### 效果展示
-<img width="2549" height="1313" alt="image" src="https://github.com/user-attachments/assets/d95af72a-e283-4cf0-b313-66ac239307c7" />
-<img width="2553" height="1322" alt="image" src="https://github.com/user-attachments/assets/742861f2-d8c2-42c5-b5e8-ca754c46a140" />
+This contains everything you need to run your app locally.
 
-<img width="2549" height="1313" alt="image" src="https://github.com/user-attachments/assets/5e038aed-9c50-4614-b67c-1d36a0d3f146" />
+View your app in AI Studio: https://ai.studio/apps/drive/18Xuo8eu1TOQIvE_im5HGwJMUqD-9uAMp
+
+## Run Locally
+
+**Prerequisites:**  Node.js
 
 
-## 怎么用
-
-1. 双击 `圣诞树-极光夜.exe`
-2. 程序在后台起一个本地服务（默认 `http://localhost:47113`），并**自动打开默认浏览器**进入页面
-3. 屏幕右下角托盘会出现一棵小圣诞树图标；想关掉程序，**右键托盘图标 → 退出**
-
-浏览器关掉了不要紧，服务还在跑——右键托盘图标选「打开页面」就能重新打开。
-如果重复双击 exe，不会启动第二个服务，只会把已有页面再叫出来。
-
-## 第一次运行会遇到的事
-
-**Windows 会弹「Windows 已保护你的电脑」**（蓝色窗口）。
-这是因为 exe 没有购买代码签名证书，不是病毒。点 **「更多信息」→「仍要运行」** 即可，之后不再提示。
-
-**摄像头权限**：页面要用摄像头识别手势，浏览器会弹一次授权，点「允许」。
-本地 `localhost` 属于浏览器的安全上下文，摄像头和 wasm 都能正常工作（直接双击 html 文件打开则不行，这是浏览器的硬限制）。
-
-## 手势怎么玩
-
-右下角小窗是你的摄像头画面，把手放进画面里就会接管光标：
-
-| 手势 | 动作 |
-| --- | --- |
-| 只伸食指 | 移动光标 |
-| 拇指 + 食指捏合，保持 0.35 秒 | 确认（对准照片→放大，对准空白→收起） |
-| 五指全张，保持 0.35 秒 | 返回 |
-| 握拳，保持 0.3 秒 | 满天星 |
-
-每个动作做完，手要**回到「只伸食指」的状态**才会重新上膛，避免连续误触。
-不想用手势，右侧竖排按钮第 4 个可以关掉，鼠标照样能操作。
-
-## 端口被占用怎么办
-
-程序会依次尝试 47113 → 47114 → 47115 → 47116，都被占了就自动挑一个系统空闲端口。
-实际使用的端口写在 `%TEMP%\noel-tree-portable.port` 文件里，浏览器地址栏也能直接看到。
-
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
