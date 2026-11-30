@@ -30,7 +30,7 @@
 
 ## 直接使用（不写代码）
 
-去 [Releases](../../releases) 下载 `圣诞树-极光夜.exe`，双击即可。
+去 https://github.com/victory6558/3D-地址下的[Releases](../../releases) 下载 `圣诞树-极光夜.exe`，双击即可。
 
 它会：
 1. 在本地起一个 HTTP 服务（自动选择空闲端口）
